@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🎶 Ti - Ri - Ti 🎶</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #fffdf9;
+      --text: #2d2a27;
+      --muted: #7a736a;
+      --line: #ddd2c2;
+      --accent: #8e6d3c;
+      --accent-soft: rgba(176, 146, 107, 0.48);
+      --top-line-1: #d9c1a0;
+      --top-line-2: #f2e1c8;
+      --separator-1: rgba(188, 154, 111, 0.85);
+      --separator-2: rgba(188, 154, 111, 0.25);
+      --card-border-strong: rgba(189, 155, 114, 0.78);
+      --card-border-soft: rgba(189, 155, 114, 0.34);
+      --bg-image-url: url("./assets/pane-bg-luxury.jpg");
+      --radius: 14px;
+    }
+
+    body.theme-luxury {
+      --paper: #fffdf9;
+      --text: #2d2a27;
+      --muted: #7a736a;
+      --line: #ddd2c2;
+      --accent: #8e6d3c;
+      --accent-soft: rgba(176, 146, 107, 0.48);
+      --top-line-1: #d9c1a0;
+      --top-line-2: #f2e1c8;
+      --separator-1: rgba(188, 154, 111, 0.85);
+      --separator-2: rgba(188, 154, 111, 0.25);
+    }
+
+    body.theme-classico {
+      --paper: #fffefc;
+      --text: #2d2b29;
+      --muted: #77706a;
+      --line: #d8cec0;
+      --accent: #6d6252;
+      --accent-soft: rgba(129, 117, 98, 0.42);
+      --top-line-1: #c8b89f;
+      --top-line-2: #ece2d3;
+      --separator-1: rgba(125, 113, 94, 0.72);
+      --separator-2: rgba(125, 113, 94, 0.18);
+    }
+
+    body.theme-rustico {
+      --paper: #fffdf9;
+      --text: #2f2a23;
+      --muted: #7a6752;
+      --line: #dac7ad;
+      --accent: #91602f;
+      --accent-soft: rgba(145, 96, 47, 0.44);
+      --top-line-1: #d3ae82;
+      --top-line-2: #edd5b7;
+      --separator-1: rgba(145, 96, 47, 0.82);
+      --separator-2: rgba(145, 96, 47, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Playfair Display", Georgia, serif;
+      color: var(--text);
+      background: #ffffff;
+      line-height: 1.45;
+      min-height: 100vh;
+      position: relative;
+    }
+
+    body::before {
+      content: none;
+    }
+
+    body::after {
+      content: none;
+    }
+
+    .page {
+      max-width: 210mm;
+      margin: 0 auto;
+      padding: 14mm 10mm 12mm;
+      position: relative;
+      z-index: 1;
+    }
+
+    .title-wrap {
+      text-align: center;
+      margin-bottom: 8mm;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(1.2rem, 2.5vw, 1.8rem);
+      font-weight: 600;
+      color: #322d27;
+      letter-spacing: 0.2px;
+    }
+
+    .page-date {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8mm;
+    }
+
+    .card {
+      position: relative;
+      background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 252, 246, 0.88) 100%),
+        var(--paper);
+      border: 1px solid var(--card-border-strong);
+      border-radius: var(--radius);
+      padding: 8mm 7mm;
+      box-shadow:
+        0 12px 28px rgba(95, 73, 45, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+      -webkit-backdrop-filter: blur(1.5px) saturate(112%);
+      backdrop-filter: blur(1.5px) saturate(112%);
+      overflow: hidden;
+      isolation: isolate;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 4.1mm;
+      left: 6.8mm;
+      right: 6.8mm;
+      height: 7px;
+      background:
+        linear-gradient(
+          90deg,
+          transparent 0%,
+          var(--top-line-1) 16%,
+          var(--top-line-2) 50%,
+          var(--top-line-1) 84%,
+          transparent 100%
+        ) center / 100% 1px no-repeat,
+        radial-gradient(circle, var(--top-line-1) 48%, transparent 52%) center / 7px 7px no-repeat;
+      opacity: 0.95;
+      z-index: 0;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: 4.4mm;
+      border-radius: 11px;
+      border: 1px solid var(--card-border-soft);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+      background:
+        linear-gradient(var(--accent-soft), var(--accent-soft)) left top / 24px 1px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) left top / 1px 24px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) right top / 24px 1px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) right top / 1px 24px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) left bottom / 24px 1px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) left bottom / 1px 24px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) right bottom / 24px 1px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) right bottom / 1px 24px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) center top / 34px 1px no-repeat,
+        linear-gradient(var(--accent-soft), var(--accent-soft)) center bottom / 34px 1px no-repeat,
+        radial-gradient(circle, var(--top-line-1) 48%, transparent 52%) center top / 8px 8px no-repeat,
+        radial-gradient(circle, var(--top-line-1) 48%, transparent 52%) center bottom / 8px 8px no-repeat;
+      opacity: 0.72;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .person-emoji {
+      position: absolute;
+      top: 8.3mm;
+      right: 6.8mm;
+      width: 30px;
+      height: 30px;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      line-height: 1;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.72);
+      border: 1px solid rgba(189, 155, 114, 0.36);
+      box-shadow: 0 2px 6px rgba(90, 70, 45, 0.08);
+    }
+
+    .person-name {
+      margin: 2mm 0 3.2mm;
+      padding-right: 44px;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 600;
+      line-height: 1.15;
+      text-wrap: balance;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+
+    .sandwich {
+      margin-top: 4mm;
+      padding-top: 4mm;
+      border-top: 0;
+      position: relative;
+    }
+
+    .sandwich::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 0%, var(--separator-1) 14%, var(--separator-2) 62%, transparent 100%);
+    }
+
+    .sandwich:first-of-type {
+      margin-top: 0;
+    }
+
+    .sandwich-label {
+      margin: 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #6f6455;
+      text-transform: uppercase;
+    }
+
+    .sandwich-title {
+      margin: 1px 0 2mm;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #2f2a24;
+      line-height: 1.25;
+      min-height: 2.55em;
+      text-wrap: pretty;
+      overflow-wrap: anywhere;
+      hyphens: auto;
+    }
+
+    .ingredients-label {
+      margin: 0 0 1.5mm;
+      font-size: 0.84rem;
+      color: #6b645c;
+      font-weight: 500;
+    }
+
+    .ingredients-list {
+      margin: 0;
+      padding-left: 18px;
+      color: #3d3934;
+      font-size: 0.94rem;
+    }
+
+    .ingredients-list li {
+      margin-bottom: 1.5mm;
+      break-inside: avoid;
+    }
+
+    .page-footer {
+      margin-top: 7mm;
+      text-align: center;
+      color: #6f614e;
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 0.97rem;
+      letter-spacing: 0.04em;
+    }
+
+    .page-footer::before {
+      content: "";
+      display: block;
+      width: 62mm;
+      max-width: 100%;
+      height: 1px;
+      margin: 0 auto 2.2mm;
+      background: linear-gradient(90deg, transparent 0%, var(--separator-1) 50%, transparent 100%);
+      opacity: 0.7;
+    }
+
+    @media (max-width: 900px) {
+      .page {
+        padding: 18px 14px 26px;
+      }
+
+      .title-wrap {
+        margin-bottom: 16px;
+      }
+
+      h1 {
+        font-size: 2rem;
+      }
+
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+      }
+
+      .card {
+        border-radius: 16px;
+        padding: 18px 16px;
+      }
+
+      .card::before {
+        top: 10px;
+        left: 16px;
+        right: 16px;
+      }
+
+      .card::after {
+        inset: 10px;
+      }
+
+      .person-emoji {
+        top: 13px;
+        right: 13px;
+        width: 28px;
+        height: 28px;
+        font-size: 1rem;
+      }
+
+      .person-name {
+        padding-right: 44px;
+        margin: 8px 0 10px;
+        font-size: 1.6rem;
+      }
+
+      .sandwich {
+        margin-top: 10px;
+        padding-top: 10px;
+      }
+
+      .sandwich-title {
+        min-height: 0;
+      }
+
+      .ingredients-list {
+        font-size: 0.96rem;
+      }
+
+      .page-footer {
+        margin-top: 16px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .page {
+        padding: 14px 10px 20px;
+      }
+
+      h1 {
+        font-size: 1.72rem;
+      }
+
+      .card {
+        padding: 14px 12px;
+      }
+
+      .card::before {
+        left: 12px;
+        right: 12px;
+      }
+
+      .card::after {
+        inset: 8px;
+      }
+
+      .person-name {
+        font-size: 1.45rem;
+        padding-right: 35px;
+      }
+
+      .person-emoji {
+        width: 24px;
+        height: 24px;
+        font-size: 0.9rem;
+      }
+
+      .sandwich-label {
+        font-size: 0.74rem;
+      }
+
+      .sandwich-title {
+        font-size: 0.98rem;
+      }
+
+      .ingredients-label {
+        font-size: 0.8rem;
+      }
+
+      .ingredients-list {
+        font-size: 0.9rem;
+        padding-left: 16px;
+      }
+    }
+
+    @page {
+      size: A4;
+      margin: 11.5mm 11mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      html,
+      body {
+        width: 100%;
+      }
+
+      body {
+        background: #ffffff;
+        font-family: "Playfair Display", Georgia, serif;
+      }
+
+      body::before {
+        content: none;
+      }
+
+      body::after {
+        content: none;
+      }
+
+      .page {
+        max-width: none;
+        margin: 0;
+        padding: 0 0.6mm;
+      }
+
+      .title-wrap {
+        margin-bottom: 7mm;
+      }
+
+      h1 {
+        font-size: 15pt;
+      }
+
+      .cards-grid {
+        gap: 5mm;
+      }
+
+      .card {
+        background: #fffdf9;
+        padding: 6.5mm 5.5mm;
+        box-shadow: none;
+        border-color: #cfc5b8;
+        -webkit-backdrop-filter: none;
+        backdrop-filter: none;
+        break-inside: avoid-page;
+      }
+
+      .card::after {
+        inset: 3.8mm;
+        opacity: 0.8;
+      }
+
+      .person-emoji {
+        width: 24px;
+        height: 24px;
+        top: 7.3mm;
+        right: 5.6mm;
+        font-size: 0.96rem;
+        background: transparent;
+        border: 0;
+        box-shadow: none;
+      }
+
+      .person-name {
+        font-size: 1.28rem;
+        margin: 1.4mm 0 2.2mm;
+        line-height: 1.16;
+      }
+
+      .sandwich {
+        margin-top: 2.9mm;
+        padding-top: 2.9mm;
+      }
+
+      .sandwich-label {
+        font-size: 0.72rem;
+      }
+
+      .sandwich-title {
+        font-size: 0.92rem;
+        margin-bottom: 1.2mm;
+        min-height: 2.45em;
+      }
+
+      .ingredients-label {
+        font-size: 0.78rem;
+        margin-bottom: 0.8mm;
+      }
+
+      .ingredients-list {
+        font-size: 0.83rem;
+        padding-left: 14px;
+        line-height: 1.33;
+      }
+
+      .ingredients-list li {
+        margin-bottom: 0.8mm;
+      }
+
+      .page-footer {
+        margin-top: 5mm;
+        font-size: 9.5pt;
+      }
+    }
+  </style>
+</head>
+<body class="theme-luxury">
+  <main class="page">
+    <header class="title-wrap">
+      <h1>🎶 Ti - Ri - Ti 🎶</h1>
+      <p class="page-date">Domenica 22 Febbraio 2026</p>
+    </header>
+
+    <section id="cardsGrid" class="cards-grid" aria-label="Menu personalizzati"></section>
+    <footer class="page-footer">Con Amore, Silli e Ricky ❤️</footer>
+  </main>
+
+  <script>
+    const menuData = [
+      {
+        name: "Nonna",
+        emoji: "👵",
+        sandwiches: [
+          {
+            title: "L'Ulivo da Podio",
+            ingredients: ["Pane alle olive fatto in casa"],
+          },
+          {
+            title: "Fattoria in Festa",
+            ingredients: ["Pane fatto in casa", "Scamorza della fattoria", "Salame"],
+          },
+        ],
+      },
+      {
+        name: "Nonno",
+        emoji: "👴",
+        sandwiches: [
+          {
+            title: "Corsaro del Nonno",
+            ingredients: [
+              "Pane fatto in casa",
+              "Mortadella (Bologna)",
+              "Scamorza della fattoria",
+              "Acciughe",
+            ],
+          },
+          {
+            title: "Nuvola del Casale",
+            ingredients: ["Pane fatto in casa", "Prosciutto crudo", "Stracciatella della fattoria"],
+          },
+        ],
+      },
+      {
+        name: "Mamma",
+        emoji: "👩",
+        sandwiches: [
+          {
+            title: "Carezza di Stalla",
+            ingredients: ["Pane fatto in casa", "Scamorza della fattoria", "Salame"],
+          },
+          {
+            title: "Bologna di Charme",
+            ingredients: ["Pane fatto in casa", "Scamorza della fattoria", "Mortadella (Bologna)"],
+          },
+        ],
+      },
+      {
+        name: "Papà",
+        emoji: "👨",
+        sandwiches: [
+          {
+            title: "Capo di Fattoria",
+            ingredients: ["Pane fatto in casa", "Scamorza della fattoria", "Salame"],
+          },
+          {
+            title: "Crudo in Prima Fila",
+            ingredients: ["Pane fatto in casa", "Prosciutto crudo", "Mozzarella della fattoria"],
+          },
+        ],
+      },
+      {
+        name: "Ricky",
+        emoji: "😎",
+        sandwiches: [
+          {
+            title: "Sprint in Giardino",
+            ingredients: ["Pane fatto in casa", "Prosciutto crudo", "Rucola fresca", "Scaglie di Grana"],
+          },
+          {
+            title: "Boom Svizzero 🇨🇭",
+            ingredients: ["Pane fatto in casa", "Würstel", "Raclette oppure formaggio svizzero"],
+          },
+        ],
+      },
+    ];
+
+    const sandwichIcons = ["🥪", "🥖"];
+
+    const cardsGrid = document.getElementById("cardsGrid");
+
+    function renderCards() {
+      const cardsMarkup = menuData
+        .map((person) => {
+          const sandwichesMarkup = person.sandwiches
+            .map(
+              (sandwich, index) => `
+                <section class="sandwich">
+                  <p class="sandwich-label">Panino ${index + 1} ${sandwichIcons[index] ?? "🥪"}</p>
+                  <h3 class="sandwich-title">${sandwich.title}</h3>
+                  <p class="ingredients-label">Ingredienti</p>
+                  <ul class="ingredients-list">
+                    ${sandwich.ingredients.map((item) => `<li>${item}</li>`).join("")}
+                  </ul>
+                </section>
+              `
+            )
+            .join("");
+
+          return `
+            <article class="card">
+              <div class="person-emoji" aria-hidden="true">${person.emoji ?? "🙂"}</div>
+              <h2 class="person-name">${person.name}</h2>
+              ${sandwichesMarkup}
+            </article>
+          `;
+        })
+        .join("");
+
+      cardsGrid.innerHTML = cardsMarkup;
+    }
+
+    renderCards();
+  </script>
+</body>
+</html>
